@@ -1,0 +1,69 @@
+Category,Guideline,Do,Don't,Severity
+Setup,Use CLI for installation,npx shadcn@latest add component-name,Bypass CLI resolution with stale copied code,High
+Setup,Initialize project properly,npx shadcn@latest init before adding components,Skip init and add components directly,High
+Setup,Configure path aliases,Use @/components/ui path aliases,Relative imports like ../../components,Medium
+Theming,Use CSS variables for colors,:root and .dark variables plus @theme inline mappings,Hardcode palette colors in components,High
+Theming,Follow semantic color pairs,primary and primary-foreground; secondary and secondary-foreground,Use generic visual names that hide intent,Medium
+Theming,Support dark mode,Define complete :root and .dark semantic schemes,Keep legacy space-separated HSL snippets or omit dark tokens,High
+Components,Use component variants,Use variant prop for different styles,Inline conditional classes,Medium
+Components,Compose with className,Extend with className for one-off customizations,Modify component source directly,Medium
+Components,Use size variants consistently,"size=""sm"" size=""lg"" for sizing",Mix size classes inconsistently,Medium
+Components,Prefer compound components,Card + CardHeader + CardContent pattern,Single component with many props,Medium
+Dialog,Use Dialog for modal content,Dialog for confirmations forms details,Alert for modal content,High
+Dialog,Handle dialog state properly,Controlled state with useState,Uncontrolled with default open only,Medium
+Dialog,Include proper dialog structure,Complete semantic structure,Missing title or description,High
+Sheet,Use Sheet for side panels,Sheet for navigation filters settings,Dialog for side content,Medium
+Sheet,Specify sheet side,"Explicit side=""left"" or side=""right""",Default side without consideration,Low
+Form,React Hook Form integration,useForm + Controller + Field,Depend on the retired FormField-only abstraction,High
+Form,Use Field for input structure,Field + FieldLabel + Input,Unlabeled input or stale FormItem wrapper,High
+Form,Display field errors,FieldError with controller fieldState errors,Unassociated custom error text,Medium
+Form,Use schema validation,Zod schema with resolver or form adapter,Assume Zod is the only supported validator,Medium
+Select,Use Select for dropdowns,Select for choosing from list,Native select element,Medium
+Select,Structure Select properly,Complete Select structure,Missing SelectValue or SelectContent,High
+Command,Use Command for search,Command for command palette search,Input with custom dropdown,Medium
+Command,Group command items,CommandGroup with heading for sections,Flat list without grouping,Low
+Table,Use Table for data display,Table for tabular data display,Div grid for table-like layouts,Medium
+Table,Include proper table structure,Semantic table structure,Missing thead or tbody,High
+DataTable,Use DataTable for complex tables,DataTable pattern for sorting filtering pagination,Custom table implementation,Medium
+Tabs,Use Tabs for content switching,Tabs for related content sections,Custom tab implementation,Medium
+Tabs,Set default tab value,defaultValue on Tabs component,No default leaving first tab,Low
+Accordion,Use Accordion for collapsible,Accordion for FAQ settings panels,Custom collapse implementation,Medium
+Accordion,Choose accordion type,"type=""single"" for one open type=""multiple"" for many",Default type without consideration,Low
+Toast,Use Sonner for toasts,toast() from sonner for notifications,Custom toast implementation,Medium
+Toast,Add Toaster to layout,<Toaster /> in app layout,Toaster in individual pages,High
+Toast,Use toast variants,Semantic toast methods,Generic toast for all messages,Medium
+Popover,Use Popover for floating content,Popover for contextual actions,Absolute positioned divs,Medium
+Popover,Handle popover alignment,Explicit alignment configuration,Default alignment for all,Low
+DropdownMenu,Use DropdownMenu for actions,DropdownMenu for user menu actions,Popover for action lists,Medium
+DropdownMenu,Group menu items,Organized menu with separators,Flat list of items,Low
+Tooltip,Use Tooltip for hints,Tooltip for additional context,Title attribute for tooltips,Medium
+Tooltip,Add TooltipProvider,TooltipProvider at app level,TooltipProvider per tooltip,High
+Skeleton,Use Skeleton for loading,Skeleton matching content layout,Spinner for content loading,Medium
+Skeleton,Match skeleton dimensions,Skeleton same size as expected content,Generic skeleton size,Medium
+AlertDialog,Use AlertDialog for confirms,AlertDialog for delete confirmations,Dialog for confirmations,High
+AlertDialog,Include action buttons,Standard confirm/cancel pattern,Custom buttons in AlertDialog,Medium
+Sidebar,Use Sidebar for navigation,Sidebar for main app navigation,Custom sidebar implementation,Medium
+Sidebar,Wrap in SidebarProvider,SidebarProvider at layout level,Sidebar without provider,High
+Sidebar,Use SidebarTrigger,SidebarTrigger for responsive toggle,Custom toggle button,Medium
+Chart,Use Chart for data viz,Chart component for dashboards,Direct Recharts without wrapper,Medium
+Chart,Define chart config,chartConfig with color definitions,Inline colors in charts,Medium
+Chart,Use ChartTooltip,ChartTooltip with ChartTooltipContent,Recharts Tooltip directly,Low
+Blocks,Use blocks for scaffolding,npx shadcn@latest add dashboard-01,Build dashboard from scratch,Medium
+Blocks,Customize block components,Edit block files after installation,Use blocks without modification,Low
+A11y,Use semantic components,Rely on component accessibility,Override ARIA attributes,High
+A11y,Maintain focus management,Let components manage focus,Custom focus handling,High
+A11y,Provide labels,Associate visible labels with form controls,Placeholder as only label,High
+Performance,Import components individually,Named imports from component files,Import all from index,Medium
+Performance,Lazy load dialogs,React.lazy for dialog content,Import all dialogs upfront,Medium
+Customization,Extend variants with cva,Extend buttonVariants for new styles,Inline classes for variants,Medium
+Customization,Create custom components,Use cn() and cva for custom components,Different patterns for custom,Medium
+Patterns,Use asChild for Radix composition,Use asChild only when the installed Radix component exposes it,Assume Base UI or React Aria components share the Radix API,Medium
+Form,TanStack Form integration,form.Field + Field + FieldError,Apply React Hook Form Controller APIs to TanStack Form,High
+Setup,Select an explicit component base,Pin --base in non-interactive automation,Infer that an existing Radix project must migrate,High
+Registry,Use base and font registry item types,Explicit registry item types,Publish every artifact as registry:ui,Medium
+Registry,Inspect CLI changes before writing,npx shadcn@latest add button --dry-run,Blindly overwrite customized components,High
+Registry,Install public GitHub registries directly,npx shadcn@latest add owner/repo/item,Require a separately hosted generated registry,Medium
+Setup,Use CLI presets and apply workflows,npx shadcn@latest preset then apply,Manually reproduce a saved project setup,Medium
+Registry,Keep registry source declarations,Use registries map with environment variables,Hardcode private registry secrets in source,High
+Patterns,Preserve React Aria link semantics,Use an anchor for a link and a button for an action,Render a React Aria Button that masquerades as a link,High
+Patterns,Use render for Base UI composition,Use render with the intended semantic element,Pass the Radix-only asChild prop to a Base UI component,High

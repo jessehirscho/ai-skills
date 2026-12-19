@@ -1,0 +1,60 @@
+Category,Guideline,Do,Don't,Severity
+Routing,Use App Router for new projects,app/ directory with page.tsx,pages/ for new projects,Medium
+Routing,Use file-based routing,page.tsx for routes layout.tsx for layouts,Manual route configuration,Medium
+Routing,Colocate related files,Component files alongside page.tsx,Separate components folder,Low
+Routing,Use route groups for organization,Parentheses for route groups,Nested folders affecting URL,Low
+Routing,Handle loading states,loading.tsx alongside page.tsx,Manual loading state management,Medium
+Routing,Handle errors with error.tsx,error.tsx with reset function,try/catch in every component,High
+Rendering,Use Server Components by default,Keep components server by default,Add 'use client' unnecessarily,High
+Rendering,Mark Client Components explicitly,Add 'use client' only when needed,Server Component with hooks/events,High
+Rendering,Push Client Components down,Client wrapper for interactive parts only,Mark page as Client Component,High
+Rendering,Use streaming for better UX,Suspense for slow data fetches,Wait for all data before render,Medium
+Rendering,Choose correct rendering strategy,generateStaticParams for known paths,SSR for static content,Medium
+DataFetching,Fetch data in Server Components,async function Page() { const data = await fetch() },useEffect for initial data,High
+DataFetching,Configure caching explicitly (Next.js 16.2+),Set cache semantics explicitly for static and dynamic data,Assume fetch defaults alone define the cache model,High
+DataFetching,Deduplicate fetch requests,Same fetch call in multiple components,Manual request deduplication,Low
+DataFetching,Use Server Actions for mutations,action={serverAction} in forms,API route for every mutation,Medium
+DataFetching,Revalidate or update data appropriately,Use updateTag after mutations that should be visible immediately,Rely on router.refresh() as the default mutation strategy,Medium
+Images,Use next/image for optimization,<Image> component for all images,<img> tags directly,High
+Images,Provide width and height,width and height props or fill,Missing dimensions,High
+Images,Use fill for responsive images,fill prop with relative parent,Fixed dimensions for responsive,Medium
+Images,Configure remote image domains,remotePatterns in next.config.js,Allow all domains,High
+Images,Use priority for LCP images,priority prop on hero images,All images with priority,Medium
+Fonts,Use next/font for fonts,next/font/google or next/font/local,External font links,Medium
+Fonts,Apply font to layout,className on body in layout.tsx,Font in individual pages,Low
+Fonts,Use variable fonts,Single variable font file,Multiple font weights as files,Low
+Metadata,Use generateMetadata for dynamic,export async function generateMetadata(),Hardcoded metadata everywhere,Medium
+Metadata,Include OpenGraph images,opengraph-image.tsx or og property,Missing social preview images,Medium
+Metadata,Use metadata API,export const metadata = {},Manual head tags,Medium
+API,Use Route Handlers for APIs,app/api/users/route.ts,pages/api for new projects,Medium
+API,Return proper Response objects,NextResponse.json() for JSON,Plain objects or res.json(),Medium
+API,Handle HTTP methods explicitly,Export GET POST PUT DELETE,Single handler for all methods,Low
+API,Validate request body,Zod or similar for validation,Trust client input,High
+Middleware,Use proxy.ts for auth and request guards,"Use proxy.ts for redirects, rewrites, and lightweight request guards",Keep new auth logic in middleware.ts,Medium
+Middleware,Match specific proxy paths,config.matcher for specific routes,Run proxy on all routes,Medium
+Middleware,Keep proxy runtime-safe,Keep proxy logic lightweight and nodejs-compatible,Use Node-incompatible code or rely on fetch cache options in proxy,High
+Environment,Use NEXT_PUBLIC prefix,NEXT_PUBLIC_ for client vars,Server vars exposed to client,High
+Environment,Validate env vars,Validate on startup,Undefined env at runtime,High
+Environment,Use .env.local for secrets,.env.local gitignored,Secrets in .env committed,High
+Performance,Analyze bundle size,Bundle analyzer in dev,Ship large bundles blindly,Medium
+Performance,Use dynamic imports,dynamic() for heavy components,Import everything statically,Medium
+Performance,Avoid layout shifts,Skeleton loaders aspect ratios,Content popping in,High
+Performance,Use Partial Prerendering,Static shell with Suspense holes,Full dynamic or static pages,Low
+Link,Use next/link for navigation,"<Link href=""""> for internal links",<a> for internal navigation,High
+Link,Prefetch strategically,prefetch={false} for low-priority,Prefetch all links,Low
+Link,Use scroll option appropriately,scroll={false} for tabs pagination,Always scroll to top,Low
+Config,Use next.config.ts correctly,Proper config options,Deprecated or wrong options,Medium
+Config,Enable strict mode,reactStrictMode: true,Strict mode disabled,Medium
+Config,Configure redirects and rewrites,redirects() rewrites() in config,Manual redirect handling,Medium
+Deployment,Use Vercel for easiest deploy,Deploy to Vercel,Self-host without knowledge,Low
+Deployment,Configure output for self-hosting,output: 'standalone' for Docker,Default output for containers,Medium
+Security,Sanitize user input,Escape sanitize validate all input,Direct interpolation of user data,High
+Security,Use CSP headers,Configure CSP in next.config.js,No security headers,High
+Security,Validate Server Action input,Validate and authorize in Server Action,Trust Server Action input,High
+Caching,Use Cache Components as the current cache model,Enable cacheComponents for routes that should use the new cache model,Treat the old fetch-only mental model as the primary cache contract,High
+Caching,Use use cache for cacheable functions and components,"Place use cache at file, component, or function scope where the result is cacheable",Cache runtime-sensitive data without passing it in as arguments,High
+Caching,Set cache lifetime with cacheLife,Choose a cacheLife profile that matches update frequency,Leave cache behavior implicit when the data has a known freshness window,Medium
+Caching,Tag cache entries with cacheTag,Assign stable tags to cacheable data,Use broad invalidation when a specific tag is enough,Medium
+Caching,Use updateTag for read-your-own-writes,Call updateTag after a successful mutation in a Server Action,Use updateTag outside Server Actions,High
+Caching,"Use revalidateTag(..., ""max"") for SWR invalidation","Use revalidateTag(tag, ""max"") for background refresh semantics",Rely on the deprecated single-argument revalidateTag(tag),High
+Middleware,Use proxy.ts for request interception,"Use proxy.ts for redirects, rewrites, and lightweight guards",Assume proxy is edge runtime or use fetch cache semantics there,High

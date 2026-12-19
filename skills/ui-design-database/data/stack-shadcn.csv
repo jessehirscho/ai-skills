@@ -1,6 +1,6 @@
 Category,Guideline,Do,Don't,Severity
-Setup,Use CLI for installation,npx shadcn@latest add component-name,Bypass CLI resolution with stale copied code,High
-Setup,Initialize project properly,npx shadcn@latest init before adding components,Skip init and add components directly,High
+Setup,Use CLI for installation,npx shadcn@VERSION add component-name --dry-run then rerun without it (pin VERSION; never @latest),Bypass CLI resolution with stale copied code,High
+Setup,Initialize project properly,npx shadcn@VERSION init before adding components (pin VERSION; never @latest),Skip init and add components directly,High
 Setup,Configure path aliases,Use @/components/ui path aliases,Relative imports like ../../components,Medium
 Theming,Use CSS variables for colors,:root and .dark variables plus @theme inline mappings,Hardcode palette colors in components,High
 Theming,Follow semantic color pairs,primary and primary-foreground; secondary and secondary-foreground,Use generic visual names that hide intent,Medium
@@ -48,7 +48,7 @@ Sidebar,Use SidebarTrigger,SidebarTrigger for responsive toggle,Custom toggle bu
 Chart,Use Chart for data viz,Chart component for dashboards,Direct Recharts without wrapper,Medium
 Chart,Define chart config,chartConfig with color definitions,Inline colors in charts,Medium
 Chart,Use ChartTooltip,ChartTooltip with ChartTooltipContent,Recharts Tooltip directly,Low
-Blocks,Use blocks for scaffolding,npx shadcn@latest add dashboard-01,Build dashboard from scratch,Medium
+Blocks,Use blocks for scaffolding,npx shadcn@VERSION add dashboard-01 --dry-run and review the files first,Build dashboard from scratch,Medium
 Blocks,Customize block components,Edit block files after installation,Use blocks without modification,Low
 A11y,Use semantic components,Rely on component accessibility,Override ARIA attributes,High
 A11y,Maintain focus management,Let components manage focus,Custom focus handling,High
@@ -61,9 +61,9 @@ Patterns,Use asChild for Radix composition,Use asChild only when the installed R
 Form,TanStack Form integration,form.Field + Field + FieldError,Apply React Hook Form Controller APIs to TanStack Form,High
 Setup,Select an explicit component base,Pin --base in non-interactive automation,Infer that an existing Radix project must migrate,High
 Registry,Use base and font registry item types,Explicit registry item types,Publish every artifact as registry:ui,Medium
-Registry,Inspect CLI changes before writing,npx shadcn@latest add button --dry-run,Blindly overwrite customized components,High
-Registry,Install public GitHub registries directly,npx shadcn@latest add owner/repo/item,Require a separately hosted generated registry,Medium
-Setup,Use CLI presets and apply workflows,npx shadcn@latest preset then apply,Manually reproduce a saved project setup,Medium
+Registry,Inspect CLI changes before writing,npx shadcn@VERSION add button --dry-run,Blindly overwrite customized components,High
+Registry,Vet third-party registries before installing,Use only the official registry or ones the user names and trusts; run add owner/repo/item --dry-run and review every file before writing; ask the user first,Install unreviewed GitHub registry items straight into the project,High
+Setup,Use CLI presets and apply workflows,npx shadcn@VERSION preset then apply after reviewing the diff (pin VERSION),Manually reproduce a saved project setup,Medium
 Registry,Keep registry source declarations,Use registries map with environment variables,Hardcode private registry secrets in source,High
 Patterns,Preserve React Aria link semantics,Use an anchor for a link and a button for an action,Render a React Aria Button that masquerades as a link,High
 Patterns,Use render for Base UI composition,Use render with the intended semantic element,Pass the Radix-only asChild prop to a Base UI component,High

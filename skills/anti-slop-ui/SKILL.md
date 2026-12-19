@@ -60,11 +60,12 @@ If you cannot write the subject line, you have no hero yet; ask the user.
 
 ## 5. Review pass (run it; don't eyeball once)
 
-Use Playwright (if the project already has it) against the dev server:
+Use Playwright against the dev server, but only if the project already has it installed. `--no-install` makes `npx` fail instead of downloading a package; if it fails, use the browser tools to take the screenshots, and don't install Playwright without asking.
 
 ```bash
-npx playwright screenshot --viewport-size=1440,900 --full-page http://localhost:3000 /tmp/d.png
-npx playwright screenshot --viewport-size=375,812  --full-page http://localhost:3000 /tmp/m.png
+OUT=$(mktemp -d)   # private temp dir, not a shared fixed /tmp path
+npx --no-install playwright screenshot --viewport-size=1440,900 --full-page http://localhost:3000 "$OUT/desktop.png"
+npx --no-install playwright screenshot --viewport-size=375,812  --full-page http://localhost:3000 "$OUT/mobile.png"
 ```
 
 Then, for each view:

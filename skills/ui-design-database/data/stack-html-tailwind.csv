@@ -1,0 +1,59 @@
+Category,Guideline,Do,Don't,Severity
+Animation,Use Tailwind animate utilities,Use animate-pulse animate-spin animate-ping,Custom @keyframes for simple effects,Medium
+Animation,Limit bounce animations,Use animate-bounce sparingly and add motion-reduce:animate-none,Multiple unbounded bounce animations,High
+Animation,Transition duration,duration-150 to duration-300 for UI,duration-1000 or longer for UI elements,Medium
+Animation,Hover transitions,Add transition class with hover states,Instant hover changes without transition,Low
+Z-Index,Use Tailwind z-* scale,z-0 z-10 z-20 z-30 z-40 z-50,Arbitrary z-index values,Medium
+Z-Index,Fixed elements z-index,Use documented z-* tokens for the application layer,Rely only on DOM order for stacking,High
+Z-Index,Negative z-index for backgrounds,z-[-1] for background elements,Positive z-index for backgrounds,Low
+Layout,Container max-width,max-w-7xl mx-auto for main content,Full-width content on large screens,Medium
+Layout,Responsive padding,px-4 md:px-6 lg:px-8,Same padding all sizes,Medium
+Layout,Grid gaps,gap-4 gap-6 gap-8,Margins on individual items,Medium
+Layout,Flexbox alignment,items-center justify-between,Multiple nested wrappers,Low
+Images,Aspect ratio,aspect-video aspect-square,No aspect ratio on containers,Medium
+Images,Object fit,object-cover object-contain,Stretched distorted images,Medium
+Images,Reserve image space,aspect-video or explicit dimensions,Let images determine layout after load,High
+Images,Responsive image layout,w-full md:w-1/2,Use a fixed desktop width at every viewport,High
+Typography,Prose plugin,prose prose-lg for article content,Custom styles for markdown,Medium
+Typography,Line height,leading-relaxed for body text,Default tight line height,Medium
+Typography,Font size scale,text-sm text-base text-lg text-xl,Arbitrary font sizes,Low
+Typography,Text truncation,truncate or line-clamp-*,Overflow breaking layout,Medium
+Colors,Opacity utilities,bg-black/50 text-white/80,Separate opacity class,Low
+Colors,Dark mode,dark:bg-gray-900 dark:text-white,No dark mode support,Medium
+Colors,Semantic colors,Declare --color-primary and related tokens in @theme,Repeat palette utilities in components,Medium
+Spacing,Consistent spacing scale,p-4 m-6 gap-8,Arbitrary pixel values,Low
+Spacing,Negative margins,-mt-4 for overlapping elements,Negative margins for layout fixing,Medium
+Spacing,Space between,space-y-4 on flex/grid column,Margin on each child,Low
+Forms,Focus states,focus:ring-2 focus:ring-blue-500,Remove focus outline,High
+Forms,Input sizing,h-10 px-3 for inputs,Inconsistent input heights,Medium
+Forms,Disabled states,disabled:opacity-50 disabled:cursor-not-allowed,No disabled indication,Medium
+Forms,Placeholder styling,placeholder:text-gray-400,Dark placeholder text,Low
+Responsive,Mobile-first approach,Default mobile + md: lg: xl:,Desktop-first approach,Medium
+Responsive,Breakpoint testing,Test below at and above configured breakpoints,Only test on development device,High
+Responsive,Hidden/shown utilities,hidden md:block,Different content per breakpoint,Low
+Buttons,Button sizing,px-4 py-2 or px-6 py-3,Inconsistent button sizes,Medium
+Buttons,Touch targets,min-h-11 min-w-11 on mobile,Small buttons on mobile,High
+Buttons,Loading states,Disable the action and expose busy state,Leave button clickable during loading,High
+Buttons,Icon buttons,aria-label on icon buttons,Icon button without label,High
+Cards,Card structure,rounded-lg shadow-md p-6,Inconsistent card styles,Low
+Cards,Card hover states,hover:shadow-lg transition-shadow,No hover on clickable cards,Medium
+Cards,Card spacing,space-y-4 for card content,Inconsistent internal spacing,Low
+Accessibility,Screen reader text,sr-only for hidden labels,Missing context for icons,High
+Accessibility,Focus visible,focus-visible:ring-2,Focus on all interactions,Medium
+Accessibility,Reduced motion,motion-reduce:animate-none,Ignore motion preferences,High
+Performance,Declare non-detected sources,@source '../node_modules/@acme/ui',Maintain a legacy content array for ordinary v4 sources,High
+Performance,Avoid @apply bloat,Direct utilities in HTML,Heavy @apply usage,Low
+Plugins,Official plugins,@tailwindcss/forms or @tailwindcss/typography,Install legacy aspect-ratio or container-query plugins,Medium
+Plugins,Custom utilities,@utility content-auto { content-visibility: auto; },Repeat complex arbitrary values,Medium
+Layout,Container queries,@container with @lg variants and @container-size when both dimensions matter,Install the retired container-query plugin,Medium
+Interactivity,Group and Peer,group-hover peer-checked,JS for simple state interactions,Low
+Customization,Arbitrary Values,w-[350px] for specific needs,Creating config for single use,Low
+Colors,Theme color variables,@theme { --color-primary: oklch(...); },Use arbitrary CSS-variable utilities for registered tokens,Medium
+Colors,Use bg-linear-to-* for gradients,bg-linear-to-r bg-linear-to-b,bg-gradient-to-* (deprecated in v4),Medium
+Layout,Use shrink-0 shorthand,shrink-0 shrink,flex-shrink-0 flex-shrink,Low
+Layout,Use size-* for square dimensions,size-4 size-8 size-12,Separate h-* w-* for squares,Low
+Images,SVG explicit dimensions,<svg class='size-6' width='24' height='24'>,SVG without intrinsic dimensions,High
+Performance,Use complete class tokens,Map variants to complete tokens like colorMap[color],Construct partial tokens with interpolation,High
+Typography,Balanced heading wrapping,Use text-balance with a readable max-width and natural wrapping fallback,Insert hardcoded br tags or blanket nonbreaking spaces,Medium
+Typography,Long token resilience,Use wrap-anywhere on unpredictable text and min-w-0 on its flexible parent,Use break-all globally or keep the flex child at its intrinsic minimum,High
+Layout,Compact label layout,Use flex flex-wrap gap-2 for collections; for one label use whitespace-nowrap bounded min-w-0 truncate and shrink-0 controls,Clip a fixed-height row let labels wrap inside a pill or let dismiss icons shrink,High

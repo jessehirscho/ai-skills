@@ -49,6 +49,19 @@ Each of these is deliberately specific to one harness — they audit that tool's
 - **[geo-audit](skills/geo-audit/SKILL.md)** — Generative Engine Optimization: content citability for AI answer engines (ChatGPT Search, AI Overviews, Perplexity) — crawler access, direct-answer-first structure, manual citation checks. Companion to `seo-audit`.
 - **[vercel-deploy-audit](skills/vercel-deploy-audit/SKILL.md)** — a fast pre-promote checklist for Vercel deploys: env var parity, build sanity, preview-vs-prod diffing, rollback readiness.
 
+### Design & frontend UI
+
+Rebuilt from a security review of several open-source design skill repos (each one rewritten, with telemetry, remote fetches, install hooks and API-key handling removed). Tailored to Vite/React, Next.js, Tailwind v3/v4 and shadcn-style projects.
+
+- **[anti-slop-ui](skills/anti-slop-ui/SKILL.md)** — concrete bans and numeric rules for UI that looks generic or "AI-made" (purple gradients, card trios, glow), with Tailwind v4/shadcn tactics and a Playwright review pass. Enforces a direction; `frontend-design` picks it.
+- **[plain-ui-copy](skills/plain-ui-copy/SKILL.md)** — plain-language rules for headlines, buttons, labels, errors and empty states, plus a table of AI-copy tells and their fixes.
+- **[ui-design-database](skills/ui-design-database/SKILL.md)** — a curated local database of UI styles, palettes, font pairings, landing-page section orders and UX rules, with a stdlib-only search script (no network).
+- **[site-design-tokens](skills/site-design-tokens/SKILL.md)** — sampling a reference website's colors, fonts, spacing, radii and shadows via the browser tools (read-only JS, no npm) and mapping them to Tailwind v4 `@theme`/v3 config/shadcn variables.
+- **[design-token-audit](skills/design-token-audit/SKILL.md)** — finding hardcoded hex/px values, inline styles, arbitrary Tailwind values and clickable divs in changed files and replacing them with the project's tokens and components. Companion to `site-design-tokens`.
+- **[web-ui-review](skills/web-ui-review/SKILL.md)** — a terse file:line review of UI code against a web interface checklist: accessibility, focus, forms, motion, typography, images, hydration.
+- **[react-composition-patterns](skills/react-composition-patterns/SKILL.md)** — refactoring components with sprawling boolean props into compound components, explicit variants and providers.
+- **[react-view-transitions](skills/react-view-transitions/SKILL.md)** — page transitions, shared-element morphs and list animations with React's `<ViewTransition>` and the native View Transition API, including version checks and fallbacks.
+
 ### Content & documents
 
 - **[data-insights](skills/data-insights/SKILL.md)** — turning messy real-world data into a defensible business insight: profiling, cleaning, question-first analysis, sanity-checking findings, presenting them in business terms.
